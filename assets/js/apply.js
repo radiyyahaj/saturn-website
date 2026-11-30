@@ -17,6 +17,20 @@
 
   function hasCofounders(a) { return a.team_shape === "With one cofounder" || a.team_shape === "With two or more cofounders"; }
 
+  /* the artwork behind the brand screens, rotated so the rhythm changes */
+  var ART = { welcome: 1, gate: 2, you: 3, business: 1, team: 2, owner: 3, submit: 1, A: 1, B: 3, C: 3 };
+  var artEl = document.getElementById("ap-art");
+  function paint(key) {
+    var n = ART[key];
+    if (!artEl) return;
+    if (!n) { artEl.classList.remove("is-on"); document.body.classList.remove("is-brand"); return; }
+    var base = "assets/img/apply/art-" + n;
+    artEl.style.backgroundImage = "image-set(url(" + base + ".jpg) 1x, url(" + base + "@2x.jpg) 2x)";
+    if (!artEl.style.backgroundImage) artEl.style.backgroundImage = "url(" + base + ".jpg)";
+    artEl.classList.add("is-on");
+    document.body.classList.add("is-brand");
+  }
+
   /* ---------- the flow ----------
      Each section has an intro screen and one or more question pages. A page
      can carry a `show` test, which is how the cofounder screen appears only
@@ -187,6 +201,8 @@
     var pos = shown.indexOf(view);
     fillEl.style.width = (pos / (shown.length - 1) * 100) + "%";
 
+    paint(view.type === "questions" ? null : (view.sec.id || view.type));
+
     var box = el("div", "ap-view is-" + view.type + (dir < 0 ? " is-back" : ""));
     if (view.type === "welcome") renderWelcome(box);
     else if (view.type === "statement") renderStatement(box, view.sec);
@@ -196,8 +212,10 @@
   }
 
   function renderWelcome(box) {
-    box.appendChild(el("span", "ap-kicker", "Saturn Startup School · Cohort 001"));
-    box.appendChild(el("h1", "ap-h", "Apply for Saturn Startup School"));
+    box.appendChild(el("span", "ap-kicker", "Application · Cohort 001"));
+    box.appendChild(el("span", "ap-lockup", "Saturn"));
+    box.appendChild(el("span", "ap-lockup-sub", "startup school"));
+    box.appendChild(el("h1", "ap-h", "Apply for cohort 001."));
     box.appendChild(el("p", "ap-body", "Cohort 001 begins January 2027. This is an application to the school. It is not an application for a grant."));
 
     var facts = el("ul", "ap-facts");
@@ -220,7 +238,14 @@
   }
 
   function renderStatement(box, sec) {
-    if (sec.num) box.appendChild(el("span", "ap-kicker", "Section " + sec.num + " of " + SECTION_COUNT));
+    if (sec.num) {
+      box.appendChild(el("span", "ap-kicker", "Section " + sec.num + " of " + SECTION_COUNT));
+      var num = el("span", "ap-num");
+      num.appendChild(document.createTextNode("0"));
+      num.appendChild(el("em", null, String(sec.num)));
+      num.setAttribute("aria-hidden", "true");
+      box.appendChild(num);
+    }
     box.appendChild(el("h1", "ap-h", sec.statement.h));
     sec.statement.body.forEach(function (p) { box.appendChild(el("p", "ap-body", p)); });
     var acts = el("div", "ap-actions");
@@ -452,6 +477,7 @@
   /* ---------- endings ---------- */
   function ending(key) {
     var e = ENDINGS[key];
+    paint(key);
     fillEl.style.width = key === "A" ? "100%" : "0";
     window.scrollTo(0, 0);
     app.innerHTML = "";

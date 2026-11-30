@@ -3,7 +3,10 @@
    foundation purple carries the accents. */
 
 html, body { min-height: 100%; }
-body.page-apply { background: var(--bg); overflow-x: hidden; }
+/* the base colour lives on html: a body background would paint over the
+   artwork layer, which sits at a negative z-index behind the content */
+html:has(body.page-apply) { background: var(--bg); }
+body.page-apply { background: transparent; overflow-x: hidden; }
 
 /* ---------- top bar ---------- */
 .ap-bar {
@@ -225,3 +228,162 @@ body.is-preview .ap-main { padding-bottom: 6rem; }
 }
 .ap-add:hover { background: color-mix(in srgb, var(--foundation) 12%, #fff); border-style: solid; }
 .ap-add[hidden] { display: none; }
+
+/* ============================================================
+   BRAND SCREENS
+   The moments where nobody is typing (welcome, the section
+   intros, the endings) carry the artwork full bleed with white
+   type. The question pages stay calm and legible underneath.
+   ============================================================ */
+
+/* full bleed artwork, crossfaded between screens */
+.ap-art {
+  position: fixed; inset: 0; z-index: -2;
+  background-size: cover; background-position: center;
+  opacity: 0; transform: scale(1.06);
+  transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.ap-art.is-on { opacity: 1; transform: none; }
+.ap-art::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14,12,22,0.78) 0%, rgba(14,12,22,0.58) 40%, rgba(14,12,22,0.80) 100%),
+    radial-gradient(120% 80% at 20% 0%, rgba(146,130,216,0.42), transparent 60%);
+}
+@media (prefers-reduced-motion: reduce) { .ap-art { transition: opacity 0.3s ease; transform: none; } }
+
+/* grain, so the flat screens belong to the same artwork */
+body.page-apply::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0.5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.26'/%3E%3C/svg%3E");
+}
+body.is-brand.page-apply::after { mix-blend-mode: overlay; opacity: 0.65; }
+
+/* type flips to white over the artwork */
+body.is-brand .ap-h,
+body.is-brand .ap-bar .ap-name,
+body.is-brand .ap-bar .ap-name .sat { color: #fff; }
+body.is-brand .ap-body { color: rgba(255,255,255,0.84); }
+body.is-brand .ap-kicker { color: var(--foundation); }
+body.is-brand .ap-cohort { color: var(--foundation); }
+body.is-brand .ap-bar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.is-brand .ap-track { background: rgba(255,255,255,0.22); }
+body.is-brand .ap-track span { background: var(--foundation); }
+body.is-brand .ap-logo { background: rgba(255,255,255,0.94); }
+body.is-brand .ap-back { color: rgba(255,255,255,0.68); }
+body.is-brand .ap-back:hover { color: #fff; border-color: rgba(255,255,255,0.7); }
+body.is-brand .ap-link { color: var(--foundation); border-bottom-color: rgba(186,173,245,0.6); }
+
+/* the button goes white on artwork, so it reads as the way forward */
+body.is-brand .ap-next {
+  background: #fff; border-color: #fff; color: #1a1726;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.22), 0 14px 34px rgba(0,0,0,0.28);
+}
+body.is-brand .ap-next:hover { background: var(--foundation); border-color: var(--foundation); color: #1a1726; }
+
+/* the oversized section numeral */
+.ap-num {
+  display: block;
+  font-family: var(--font-display); font-weight: 300; line-height: 0.82;
+  font-size: clamp(5.5rem, 17vw, 12rem);
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.42);
+  margin-bottom: 0.1em;
+  user-select: none;
+}
+.ap-num em { font-style: normal; color: rgba(255,255,255,0.14); -webkit-text-stroke: 0; }
+
+/* welcome: the lockup leads */
+.ap-view.is-welcome .ap-lockup {
+  display: block; font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(2.6rem, 9vw, 6rem); line-height: 0.95;
+  text-transform: uppercase; letter-spacing: 0.26em; color: #fff;
+  margin-bottom: 0.1em;
+}
+.ap-view.is-welcome .ap-lockup-sub {
+  display: block; font-family: var(--font-body); font-weight: 200;
+  font-size: clamp(1.1rem, 3.2vw, 2rem); text-transform: lowercase;
+  letter-spacing: 0.02em; color: var(--foundation); margin-bottom: 1.6rem;
+}
+.ap-view.is-welcome .ap-h { font-size: clamp(1.3rem, 2.6vw, 1.75rem); max-width: 30ch; }
+
+/* the welcome facts sit as glass cards on the artwork */
+body.is-brand .ap-facts li {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(255,255,255,0.18);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: none;
+}
+body.is-brand .ap-fact-t { color: var(--foundation); }
+body.is-brand .ap-fact-d { color: rgba(255,255,255,0.82); }
+
+/* question pages: a purple spine so the brand carries through the form */
+.ap-view.is-questions .ap-kicker {
+  display: inline-block; padding: 0.42rem 0.9rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--foundation) 22%, #fff);
+  color: var(--foundation-deep); letter-spacing: 0.18em;
+}
+.ap-form { counter-reset: q; }
+.ap-q { position: relative; }
+.ap-q-label::before {
+  counter-increment: q; content: counter(q, decimal-leading-zero);
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em;
+  color: var(--foundation-deep); margin-right: 0.8rem; vertical-align: 0.25em;
+}
+.ap-q[hidden] { counter-increment: none; }
+
+/* ---------- brand hero on the two short forms ---------- */
+.ap-hero {
+  position: relative; isolation: isolate;
+  padding: calc(72px + 6vh) var(--pad) clamp(3rem, 7vh, 5rem);
+  background-image: image-set(url("../img/apply/art-1.jpg") 1x, url("../img/apply/art-1@2x.jpg") 2x);
+  background-image: url("../img/apply/art-1.jpg");
+  background-image: -webkit-image-set(url("../img/apply/art-1.jpg") 1x, url("../img/apply/art-1@2x.jpg") 2x);
+  background-size: cover; background-position: center;
+}
+body.page-mentor .ap-hero {
+  background-image: url("../img/apply/art-2.jpg");
+  background-image: -webkit-image-set(url("../img/apply/art-2.jpg") 1x, url("../img/apply/art-2@2x.jpg") 2x);
+}
+.ap-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(14,12,22,0.80) 0%, rgba(14,12,22,0.58) 45%, rgba(14,12,22,0.86) 100%),
+    radial-gradient(120% 80% at 20% 0%, rgba(146,130,216,0.40), transparent 60%);
+}
+.ap-hero-in { max-width: 680px; margin: 0 auto; }
+.ap-hero .ap-kicker { color: var(--foundation); }
+.ap-hero .ap-h { color: #fff; font-size: clamp(2rem, 5vw, 3.1rem); }
+.ap-hero .ap-body { color: rgba(255,255,255,0.84); }
+.ap-hero .ap-lockup {
+  display: block; font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(2rem, 7vw, 4rem); line-height: 1;
+  text-transform: uppercase; letter-spacing: 0.26em; color: #fff;
+}
+.ap-hero .ap-lockup-sub {
+  display: block; font-family: var(--font-body); font-weight: 200;
+  font-size: clamp(0.95rem, 2.6vw, 1.5rem); text-transform: lowercase;
+  letter-spacing: 0.02em; color: var(--foundation); margin-bottom: 1.4rem;
+}
+/* the forms sit below their hero, so the screen does not need centring */
+body.page-form .ap-main { min-height: 0; align-items: flex-start; padding-top: clamp(2.5rem, 6vh, 4rem); }
+body.page-form .ap-bar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.page-form .ap-bar .ap-name, body.page-form .ap-bar .ap-name .sat { color: #fff; }
+body.page-form .ap-cohort { color: var(--foundation); }
+body.page-form .ap-logo { background: rgba(255,255,255,0.94); }
+body.page-form .ap-track { display: none; }
+
+/* the thank you takes the whole screen, artwork and all */
+body.is-done .ap-main { display: none; }
+body.is-done .ap-hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+/* buttons inside a hero follow the brand screen treatment */
+.ap-hero .ap-next {
+  background: #fff; border-color: #fff; color: #1a1726;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.22), 0 14px 34px rgba(0,0,0,0.28);
+}
+.ap-hero .ap-next:hover { background: var(--foundation); border-color: var(--foundation); color: #1a1726; }
+.ap-hero .ap-back { color: rgba(255,255,255,0.7); }
+.ap-hero .ap-back:hover { color: #fff; border-color: rgba(255,255,255,0.7); }

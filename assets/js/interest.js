@@ -70,18 +70,20 @@
   }
 
   function done() {
-    var view = form.closest(".ap-view");
-    view.innerHTML = "";
+    var hero = document.querySelector(".ap-hero-in");
+    var target = hero || form.closest(".ap-view");
+    document.body.classList.add("is-done");
+    target.innerHTML = "";
     var h = document.createElement("h1"); h.className = "ap-h"; h.textContent = form.getAttribute("data-done-h");
-    view.appendChild(h);
+    target.appendChild(h);
     form.getAttribute("data-done-body").split("|").forEach(function (p) {
-      var el = document.createElement("p"); el.className = "ap-body"; el.textContent = p; view.appendChild(el);
+      var el = document.createElement("p"); el.className = "ap-body"; el.textContent = p; target.appendChild(el);
     });
     var acts = document.createElement("div"); acts.className = "ap-actions";
     var a = document.createElement("a"); a.className = "ap-next"; a.href = "https://www.linkedin.com/company/saturnfoundation";
     a.target = "_blank"; a.rel = "noopener"; a.textContent = "Follow Saturn Foundation on LinkedIn";
     var back = document.createElement("a"); back.className = "ap-back"; back.href = "foundation.html"; back.textContent = "Back to saturn.africa";
-    acts.appendChild(a); acts.appendChild(back); view.appendChild(acts);
+    acts.appendChild(a); acts.appendChild(back); target.appendChild(acts);
     window.scrollTo(0, 0);
   }
 
