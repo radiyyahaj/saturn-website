@@ -12,7 +12,6 @@ Marketing site for Saturn. Four pages, no build step. Plain HTML, CSS and vanill
 ├── ventures.html           Saturn ventures
 ├── ecosystem.html          Saturn ecosystem
 ├── foundation.html         Saturn startup school
-├── register.html           Founder interest form, live on the foundation page
 ├── mentor.html             Mentor interest form, live on the foundation page
 ├── apply.html              Full Startup School application. PARKED, nothing links to it
 ├── orbit-embed.html        Orbit widget, loaded in an iframe by index.html
@@ -83,7 +82,9 @@ The site now sets FG Futurist for both display and body, matching the ecosystem 
 | foundation.html | Apply, mentor, or fund: "Become a mentor" | Mentor typeform |
 | foundation.html | "Read more about the program" | Program detail page |
 
-**The full application is parked.** `apply.html` is built and tested but nothing links to it, and `robots.txt` keeps it out of search while applications are closed. The foundation page points at `register.html` and `mentor.html` instead. To reopen applications: change the announcement bar and the four Register interest links on `foundation.html` back to `apply.html`, and drop the Disallow line from `robots.txt`.
+**The application is open.** `apply.html` is live and indexed; the foundation page's announcement bar and its four buttons all point at it. The founder interest form (`register.html`) has been removed, and `/register` and `/register.html` both redirect to `/apply` in `vercel.json` so links shared before the switch still work. `mentor.html` is unchanged and still uses `interest.js`.
+
+**Formspree is still on the free tier: 50 submissions a month.** The application and the mentor form post to the same endpoint, so they share that allowance. Watch it once the application link goes out to a list, because submissions over the cap are rejected and the applicant sees the error state, not a thank you.
 
 **Preview the application without filling it in:** `apply.html?preview=1` adds a bar at the bottom that walks every screen, including the three endings. Nothing is saved or submitted in preview mode.
 

@@ -1,6 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/register",
+      "destination": "/apply",
+      "permanent": false
+    },
+    {
+      "source": "/register.html",
+      "destination": "/apply",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/assets/img/(.*)",
