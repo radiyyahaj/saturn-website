@@ -9,7 +9,14 @@
   "use strict";
 
   var KEY = "saturn-school-001";
-  var ENDPOINT = "https://formspree.io/f/xwvrdawj";
+  /* Applications go to the Apps Script bound to the selection workbook,
+     which appends them to its Raw tab. Not Formspree: the free tier caps
+     at 50 submissions a month and keeps only 30 days of history, and we
+     want the answers in the sheet they get scored in anyway.
+     INTAKE_KEY is not a credential. It ships in this file, so anyone can
+     read it. It only stops drive-by posting to the endpoint. */
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbx6qWEruKr3w5XuwV2qRGAvBStPHRIsgQSL_6q6Cj8B_lWoVwI4A-ffTCdgmBGRGLqr/exec";
+  var INTAKE_KEY = "ag3hpqx9U6WoIz3sr4M8ojPpA38xeutd";
   var NOTIFY = "radiyya@saturn.africa";
   var LINKEDIN = "https://www.linkedin.com/company/saturnfoundation";
   var REF_DATE = new Date(2027, 0, 1); /* the age criteria are measured on this day */
@@ -544,15 +551,22 @@
       consent_personal_and_updates: a.consent_personal_and_updates === true
     };
     p.summary = Object.keys(p).filter(function (k) { return k !== "summary"; }).map(function (k) { return k + ": " + p[k]; }).join("\n");
-    p._subject = "School 001 application | " + p.full_name + " | " + p.business_name;
-    p._replyto = p.email;
+    p.secret = INTAKE_KEY;
     return p;
   }
 
   function submit(btn, err) {
     btn.disabled = true; var label = btn.textContent; btn.textContent = "Sending…"; err.textContent = "";
-    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload()) })
-      .then(function (r) { if (!r.ok) throw new Error("status " + r.status); clear(); ending("A"); })
+    /* text/plain on purpose. A JSON content type makes the browser send a
+       CORS preflight, and Apps Script web apps do not answer preflights,
+       so the submission would fail before it arrived. The body is still
+       JSON and the script parses it itself. */
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload()) })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("status " + r.status)); })
+      .then(function (res) {
+        if (!res || res.ok !== true) throw new Error(res && res.error ? res.error : "rejected");
+        clear(); ending("A");
+      })
       .catch(function () { btn.disabled = false; btn.textContent = label; err.textContent = "Something went wrong. Try again."; });
   }
 
