@@ -126,3 +126,11 @@ function reply(obj) {
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+/* Run this once from the editor if notifications stop. Google only asks
+   for a permission when code that needs it actually runs, and notify()
+   is wrapped in a try/catch so the prompt never appears on its own. */
+function authorizeMail() {
+  MailApp.sendEmail(NOTIFY, 'Saturn intake: notifications are on',
+    'This is the one-off check. New applications will email you here.');
+}
