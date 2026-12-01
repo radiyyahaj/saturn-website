@@ -61,29 +61,29 @@
     { id: "gate", gate: true, num: 1,
       statement: { h: "Qualifying criteria", body: [
         "The next four questions tell us whether Saturn Startup School is a fit for you right now.",
-        "If it is not, the application ends there, so you do not spend the time."] },
+        "If it is not, the application will end there, so you do not spend time on the rest."] },
       pages: [{ qs: [
         { id: "age_ok", kind: "yesno", q: "Are you between 18 and 35 years old?", help: "You must be 18 or older, and 35 or younger, on 1 January 2027.", req: true },
         { id: "sa_ok", kind: "yesno", q: "Do you live in South Africa, and are you a South African citizen or permanent resident?", help: "The 2027 school is for founders based in South Africa.", req: true },
-        { id: "exists_ok", kind: "yesno", q: "Do you already have a product, service or shop in the world?", help: "Not a plan. Not a pitch deck. Something a customer can already buy or use.", req: true },
-        { id: "traction_ok", kind: "yesno", q: "Do you already have early users, or early revenue?", help: "Either is enough. Both is fine. An idea with neither is not a fit for this cohort.", req: true }
+        { id: "exists_ok", kind: "yesno", q: "Do you already have a product, service or shop up and running?", help: "Something a customer can already buy or use, rather than a plan or a pitch deck.", req: true },
+        { id: "traction_ok", kind: "yesno", q: "Do you already have early users, or early revenue?", help: "Either one is enough. If you have neither yet, this cohort is not the right fit.", req: true }
       ] }] },
 
     { id: "you", num: 2,
-      statement: { h: "About you", body: ["How we reach you, and where you work from."] },
+      statement: { h: "About you", body: ["This section covers how we reach you and where you work from."] },
       pages: [{ qs: [
-        { id: "full_name", kind: "text", q: "Full name", help: "The name you use. This is the name on the seat.", max: 80, req: true },
-        { id: "email", kind: "email", q: "Email address", help: "We will write here if we want a conversation.", req: true },
-        { id: "whatsapp", kind: "tel", q: "WhatsApp number", help: "This is how the school will reach you. Use the number you live on.", req: true },
+        { id: "full_name", kind: "text", q: "Full name", help: "The name you go by. If you are accepted, your place in the cohort is held in this name.", max: 80, req: true },
+        { id: "email", kind: "email", q: "Email address", help: "We will email you here if we want to talk.", req: true },
+        { id: "whatsapp", kind: "tel", q: "WhatsApp number", help: "The school will contact you on this number, so please give the one you use every day.", req: true },
         { id: "city", kind: "text", q: "City or town", max: 60, req: true },
         { id: "province", kind: "select", q: "Province", req: true,
           opts: ["Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "Northern Cape", "North West", "Western Cape"] },
         { id: "date_of_birth", kind: "date", q: "Date of birth", help: "This confirms the age criteria.", req: true },
-        { id: "gender", kind: "choice", q: "Gender", help: "Used for reporting. Not used to select the cohort.", req: true,
+        { id: "gender", kind: "choice", q: "Gender", help: "We use this for reporting only. It does not affect whether you are selected.", req: true,
           opts: ["Woman", "Man", "Nonbinary", "Prefer not to say"] },
-        { id: "work_from", kind: "choice", q: "Where do you mainly work from?", help: "Used for reporting. Not used to select the cohort.", optional: true,
+        { id: "work_from", kind: "choice", q: "Where do you mainly work from?", help: "We use this for reporting only. It does not affect whether you are selected.", optional: true,
           opts: ["City", "Township", "Peri urban", "Rural", "Prefer not to say"] },
-        { id: "disability", kind: "choice", q: "Do you identify as a person with a disability?", help: "Used for reporting. Not used to select the cohort.", optional: true,
+        { id: "disability", kind: "choice", q: "Do you identify as a person with a disability?", help: "We use this for reporting only. It does not affect whether you are selected.", optional: true,
           opts: ["Yes", "No", "Prefer not to say"] },
         { id: "heard_from", kind: "select", q: "How did you hear about Saturn Startup School?", req: true,
           opts: ["Instagram", "TikTok", "LinkedIn", "A friend or another founder", "University", "Saturn website", "Other"] },
@@ -92,7 +92,7 @@
 
     { id: "business", num: 3,
       statement: { h: "Getting to know your business", body: [
-        "This section is where we learn what you have built, who it serves and where it is today.",
+        "In this section we want to understand what you have built, who it serves and how it is doing now.",
         "Answer in your own words. There are no trick questions here, and nothing needs to be polished. The more you tell us, the better we understand your business, so please give us as much detail as you can."] },
       pages: [{ qs: [
         { id: "business_name", kind: "text", q: "What is the name of your business?", help: "A trading name is fine if you are not registered yet.", max: 80, req: true },
@@ -102,7 +102,7 @@
         { id: "first_use_or_pay", kind: "text", q: "When did you get your first customer?", help: "The month and the year.", max: 40, req: true },
         { id: "stage", kind: "choice", q: "Which is true today?", req: true,
           opts: ["I have paying customers", "I have users, not yet paying", "I have both users and paying customers"] },
-        { id: "paying_customers_30d", kind: "number", q: "Roughly how many paying customers do you have?", help: "An estimate is fine. Zero is an honest answer.", req: true },
+        { id: "paying_customers_30d", kind: "number", q: "Roughly how many paying customers do you have?", help: "An estimate is fine, and zero is a perfectly good answer.", req: true },
         { id: "active_users_30d", kind: "number", q: "Roughly how many people have used your business in the last 30 days?", help: "Include the people who paid and the people who did not.", req: true },
         { id: "revenue_band", kind: "choice", q: "Roughly what does your business earn in a month?", help: "Choose the closest band. An estimate is fine.", req: true,
           opts: ["R0", "R1 to R5,000", "R5,001 to R20,000", "R20,001 to R50,000", "R50,001 to R100,000", "More than R100,000"] },
@@ -111,7 +111,7 @@
           opts: ["Fewer than 10", "10 to 20", "21 to 40", "More than 40"] },
         { id: "other_job", kind: "choice", q: "Do you have another job, or another business, besides this one?", req: true,
           opts: ["No. This is what I do.", "Yes. A job as well.", "Yes. Another business as well."] },
-        { id: "keeps_books", kind: "yesno", q: "Do you keep a separate business bank account, or a monthly record of money in and money out?", help: "“Not yet” is an honest answer. This is part of what the school teaches.", yes: "Yes", no: "Not yet", req: true },
+        { id: "keeps_books", kind: "yesno", q: "Do you keep a separate business bank account, or a monthly record of money in and money out?", help: "If you do not do this yet, please say so. It is one of the things the school teaches.", yes: "Yes", no: "Not yet", req: true },
         { id: "cipc", kind: "choice", q: "Is the business registered with CIPC?", help: "Registration is not a requirement to apply.", req: true, opts: ["Yes", "In progress", "Not yet"] },
         { id: "sector", kind: "select", q: "Which sector is your business in?", req: true,
           opts: ["Software and digital", "Consumer products and brands", "Creative and media", "Marketplaces and platforms", "Health and wellness", "Education", "Financial technology", "Retail and commerce", "Other"] },
@@ -131,33 +131,33 @@
             opts: ["Yes", "Shared with a cofounder", "No"], endsOn: { "No": "C" } }
         ] },
         { show: hasCofounders, qs: [
-          { id: "cofounder_list", kind: "repeater", q: "Your cofounders", help: "One block for each cofounder, not counting yourself. We may reach out to them during the review.", req: true,
+          { id: "cofounder_list", kind: "repeater", q: "Your cofounders", help: "One block for each cofounder, not counting yourself. We may contact them while we review your application.", req: true,
             fields: [
               { k: "name", label: "Full name", type: "text", req: true },
               { k: "email", label: "Email address", type: "email", req: true },
               { k: "phone", label: "Contact number", type: "tel", req: true },
               { k: "linkedin", label: "LinkedIn profile", type: "text", optional: true }
             ] },
-          { id: "who_attends", kind: "choice", q: "Who will attend the weekly sessions?", help: "The seat is held by one named founder. A cofounder may sit in if we invite them.", req: true,
+          { id: "who_attends", kind: "choice", q: "Who will attend the weekly sessions?", help: "One named founder holds the place in the cohort. A cofounder may join a session if we invite them.", req: true,
             opts: ["I will", "We will share the seat", "All cofounders want to attend"] }
         ] }
       ] },
 
     { id: "owner", num: 5,
       statement: { h: "Getting to know you as a business owner", body: [
-        "Building a business asks a great deal of the person building it. It takes resilience, clear judgement and the will to keep going when the work is hard.",
-        "Saturn Startup School coaches the founder as much as the company, so this last section is about you."] },
+        "Running a business is demanding, and a lot of what it demands falls on the owner.",
+        "Saturn Startup School works with the founder as well as the company, so this last section is about you."] },
       pages: [{ qs: [
-        { id: "why_this", kind: "textarea", q: "Why did you start this business, and what makes you the right person to build it?", help: "A short answer. Eighty words is enough.", max: 500, req: true },
+        { id: "why_this", kind: "textarea", q: "Why did you start this business, and what makes you the right person to build it?", help: "A short answer of about eighty words is enough.", max: 500, req: true },
         { id: "hardest_part", kind: "textarea", q: "What is the hardest part of running your business right now?", max: 400, req: true },
-        { id: "other_programme", kind: "yesno", q: "Will you be on another incubator, accelerator or grant program between January and June 2027?", help: "Two programs at once is how founders lose momentum. Tell us now.", req: true },
-        { id: "can_protect_time", kind: "choice", q: "The school runs weekly for six months from January 2027, online, then twelve months of mentorship. Can you protect that time?", req: true,
+        { id: "other_programme", kind: "yesno", q: "Will you be on another incubator, accelerator or grant program between January and June 2027?", help: "Running two programs at the same time is difficult, so please tell us now if you plan to.", req: true },
+        { id: "can_protect_time", kind: "choice", q: "The school runs weekly for six months from January 2027, online, then twelve months of mentorship. Can you commit to that time?", req: true,
           opts: ["Yes", "I need to talk about it"] },
-        { id: "has_device", kind: "yesno", q: "Do you have a laptop or smartphone, and data, for a weekly online session?", help: "The school is online. “Not yet” does not close the door. We need to know.", yes: "Yes", no: "Not yet", req: true },
-        { id: "july_2027", kind: "textarea", q: "What do you want to be true about your business by July 2027?", help: "That is the end of the six months. Be specific.", max: 400, req: true },
-        { id: "grant_use", kind: "textarea", q: "If you were awarded the R100,000 grant, what would you use it for?", help: "A sketch is enough. This is not a budget.", max: 280, req: true },
+        { id: "has_device", kind: "yesno", q: "Do you have a laptop or smartphone, and data, for a weekly online session?", help: "The school runs online, so we need to know. Answering no will not rule you out.", yes: "Yes", no: "Not yet", req: true },
+        { id: "july_2027", kind: "textarea", q: "What do you want to be true about your business by July 2027?", help: "That is the end of the six months, so please be specific.", max: 400, req: true },
+        { id: "grant_use", kind: "textarea", q: "If you were awarded the R100,000 grant, what would you use it for?", help: "A rough outline is enough, not a detailed budget.", max: 280, req: true },
         { id: "grant_understood", kind: "check", req: true,
-          label: "I understand that a seat in the school does not include a grant.",
+          label: "I understand that a place in the school does not include a grant.",
           help: "At demo day, a panel awards three to five grants of R100,000 per cohort." }
       ] }] },
 
@@ -172,16 +172,16 @@
 
   var ENDINGS = {
     A: { h: "Thank you.",
-         body: ["Thank you for taking the time to apply to Saturn Startup School. Please give us time to review every application. We will reach out to you, so you do not need to follow up.",
-                "Follow Saturn Foundation on LinkedIn so you see the cohort as it takes shape."],
+         body: ["Thank you for applying to Saturn Startup School. Please allow us time to review every application. We will contact you, so there is no need to follow up.",
+                "Follow Saturn Foundation on LinkedIn for news about the cohort."],
          btn: "Follow Saturn Foundation on LinkedIn", href: LINKEDIN, blank: true },
     B: { h: "Not this cohort.",
-         body: ["Saturn Startup School 001 is for founders aged 18 to 35, based in South Africa, who already have users or revenue. Right now that is not you, so we will not take you through the rest of the application.",
+         body: ["Saturn Startup School 001 is for founders aged 18 to 35, based in South Africa, who already have users or revenue. At the moment that does not describe you, so we will not take you through the rest of the application.",
                 "Follow Saturn Foundation on LinkedIn to keep in touch. We will post there when the next cohort opens, and you can apply then."],
          btn: "Follow Saturn Foundation on LinkedIn", href: LINKEDIN, blank: true,
          alt: { btn: "Back to saturn.africa", href: "foundation.html" } },
     C: { h: "The applicant has to be the owner.",
-         body: ["Saturn teaches the person who can change the business. If that is a cofounder, they should apply in their own name.",
+         body: ["The school works with the person who can make decisions about the business. If that is a cofounder, they should apply in their own name.",
                 "Follow Saturn Foundation on LinkedIn to keep in touch."],
          btn: "Follow Saturn Foundation on LinkedIn", href: LINKEDIN, blank: true,
          alt: { btn: "Back to saturn.africa", href: "foundation.html" } }
@@ -238,12 +238,12 @@
     box.appendChild(el("span", "ap-lockup", "Saturn"));
     box.appendChild(el("span", "ap-lockup-sub", "startup school"));
     box.appendChild(el("h1", "ap-h", "Apply for cohort 001."));
-    box.appendChild(el("p", "ap-body", "Cohort 001 begins January 2027. This is an application to the school. It is not an application for a grant."));
+    box.appendChild(el("p", "ap-body", "Cohort 001 begins in January 2027. You are applying for a place in the school, not for a grant."));
 
     var facts = el("ul", "ap-facts");
     [["The school", "Six months, online, weekly, in a cohort of eight to fifteen founders."],
-     ["The teaching", "Sessions with founders and owners who have built and sold real companies. On the business, and on the person running it."],
-     ["The grant", "At demo day, a panel awards three to five grants of R100,000 per cohort. No equity. No repayment. You keep your company."],
+     ["The teaching", "Sessions with founders and owners who have built and sold their own companies, covering both the business and the person running it."],
+     ["The grant", "At demo day, a panel awards three to five grants of R100,000 per cohort. The grants take no equity and do not have to be repaid, so the company stays yours."],
      ["After the school", "Everyone who finishes receives twelve months of mentorship."]].forEach(function (f) {
       var li = el("li"); li.appendChild(el("span", "ap-fact-t", f[0])); li.appendChild(el("span", "ap-fact-d", f[1])); facts.appendChild(li);
     });
