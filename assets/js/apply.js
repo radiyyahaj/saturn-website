@@ -17,18 +17,38 @@
 
   function hasCofounders(a) { return a.team_shape === "With one cofounder" || a.team_shape === "With two or more cofounders"; }
 
-  /* the artwork behind the brand screens, rotated so the rhythm changes */
+  /* The artwork runs behind every screen, changing with the section so the
+     rhythm shifts as you go. Both crops go to CSS as custom properties and
+     CSS picks: landscape normally, portrait on a phone held upright.
+     `brand` says whether this screen wears the glass card or the paper one. */
   var ART = { welcome: 1, gate: 2, you: 3, business: 1, team: 2, owner: 3, submit: 1, A: 1, B: 3, C: 3 };
+  var ART_V = "?v=2";
   var artEl = document.getElementById("ap-art");
-  function paint(key) {
-    var n = ART[key];
+  var artNow = 0;
+  var SETFN = (function () {
+    var d = document.createElement("div");
+    d.style.backgroundImage = "image-set(url(x.jpg) 1x)";
+    if (d.style.backgroundImage) return "image-set";
+    d.style.backgroundImage = "-webkit-image-set(url(x.jpg) 1x)";
+    return d.style.backgroundImage ? "-webkit-image-set" : "";
+  })();
+  function paint(key, brand) {
     if (!artEl) return;
-    if (!n) { artEl.classList.remove("is-on"); document.body.classList.remove("is-brand"); return; }
-    var base = "assets/img/apply/art-" + n;
-    artEl.style.backgroundImage = "image-set(url(" + base + ".jpg) 1x, url(" + base + "@2x.jpg) 2x)";
-    if (!artEl.style.backgroundImage) artEl.style.backgroundImage = "url(" + base + ".jpg)";
+    var n = ART[key] || artNow || 1;
+    if (n !== artNow) {
+      artNow = n;
+      /* absolute from the root: a url() inside a custom property resolves
+         against the stylesheet that reads it, not against this page.
+         ART_V matches the stamp in apply.css — /assets/img is served
+         immutable for a year, so new artwork needs a new URL. */
+      var base = "/assets/img/apply/art-" + n;
+      artEl.style.setProperty("--art-l", SETFN
+        ? SETFN + "(url(" + base + ".jpg" + ART_V + ") 1x, url(" + base + "@2x.jpg" + ART_V + ") 2x)"
+        : "url(" + base + ".jpg" + ART_V + ")");
+      artEl.style.setProperty("--art-p", "url(" + base + "-p.jpg" + ART_V + ")");
+    }
     artEl.classList.add("is-on");
-    document.body.classList.add("is-brand");
+    document.body.classList.toggle("is-brand", !!brand);
   }
 
   /* ---------- the flow ----------
@@ -201,7 +221,9 @@
     var pos = shown.indexOf(view);
     fillEl.style.width = (pos / (shown.length - 1) * 100) + "%";
 
-    paint(view.type === "questions" ? null : (view.sec.id || view.type));
+    /* question pages keep their section's artwork, so the backdrop holds
+       still while you answer and only turns over between sections */
+    paint((view.sec && view.sec.id) || view.type, view.type !== "questions");
 
     var box = el("div", "ap-view is-" + view.type + (dir < 0 ? " is-back" : ""));
     if (view.type === "welcome") renderWelcome(box);
@@ -477,7 +499,7 @@
   /* ---------- endings ---------- */
   function ending(key) {
     var e = ENDINGS[key];
-    paint(key);
+    paint(key, true);
     fillEl.style.width = key === "A" ? "100%" : "0";
     window.scrollTo(0, 0);
     app.innerHTML = "";

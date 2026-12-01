@@ -26,7 +26,7 @@ Marketing site for Saturn. Four pages, no build step. Plain HTML, CSS and vanill
 │   │   ├── announce.js     Announcement bar letter animation (GSAP), foundation only
 │   │   ├── apply.js        Application flow, validation, localStorage, Formspree submit
 │   │   └── interest.js     The two short interest forms
-│   ├── fonts/              FG Futurist + Acid Grotesk
+│   ├── fonts/              FG Futurist (Acid Grotesk is unused, see below)
 │   └── img/
 │       ├── brand/          Saturn mark, per vertical marks
 │       ├── heroes/         Vertical landing images, 1x and 2x
@@ -70,7 +70,11 @@ Vercel detects this as a static site. No framework preset, no build command, no 
 
 ## Before this goes live
 
-**Fonts are trial versions.** `FG_FuturistTRIAL-Light.otf` and `FFF-AcidGrotesk-UltraLight-TRIAL.otf` are evaluation files. They cannot be used on a public site or redistributed in a public repository. Buy the web licences and replace both files, keeping the same filenames, or make this repository private until then.
+**Fonts are trial versions.** `FG_FuturistTRIAL-Light.otf` is an evaluation file. It cannot be used on a public site or redistributed in a public repository. Buy the web licence and replace the file, keeping the same filename, or make this repository private until then.
+
+The site now sets FG Futurist for both display and body, matching the ecosystem decks. `FFF-AcidGrotesk-UltraLight-TRIAL.otf` is no longer referenced by any stylesheet but is still sitting in `assets/fonts/` — delete it when you are sure you do not want it back, since an unused trial font in a public repo is the same licensing exposure for no benefit.
+
+`--font-mono` asks for SF Mono, which is not self-hosted. Mac visitors get it; everyone else falls back to their system monospace. The decks ship `SF-Mono-Regular.otf`, but Apple's licence does not allow serving it from a website, so this needs a licensed mono if the mono voice matters off Mac.
 
 **Links waiting on a destination.** Each is marked `data-pending` in the HTML with a `TODO` comment above it, and `site.js` swallows the click so nothing jumps to the top of the page. To activate one, replace the `href` and delete `data-pending`.
 

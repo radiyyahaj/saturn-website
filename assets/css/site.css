@@ -1,6 +1,7 @@
 /* ============================================================
    SATURN — design system
-   Typography: FG Futurist Light (display) / Acid Grotesk UltraLight (body)
+   Typography: FG Futurist Light throughout, SF Mono for the mono voice —
+   the same pairing the ecosystem decks use.
    Palette: off white ground, near black ink, vertical accents
    ============================================================ */
 
@@ -8,13 +9,6 @@
   font-family: "FG Futurist";
   src: url("../fonts/FG_FuturistTRIAL-Light.otf") format("opentype");
   font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Acid Grotesk";
-  src: url("../fonts/FFF-AcidGrotesk-UltraLight-TRIAL.otf") format("opentype");
-  font-weight: 200;
   font-style: normal;
   font-display: swap;
 }
@@ -45,7 +39,7 @@
   --accent-deep: #6e6e6e;
 
   --font-display: "FG Futurist", "Futura", "Avenir Next", "Helvetica Neue", sans-serif;
-  --font-body: "Acid Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "FG Futurist", "Futura", "Avenir Next", "Helvetica Neue", sans-serif;
   --font-mono: "SF Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
   /* elevation scale: layered so shadows read as real depth, not a blur */
@@ -75,7 +69,8 @@ html, body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-weight: 200;
+  /* FG Futurist ships one weight (300); asking for 200 just resolves to it */
+  font-weight: 300;
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -556,7 +551,7 @@ footer { position: relative; border: 0; background: var(--bg); padding: var(--se
     --s-line:     #d8d5ce;
     --s-ec:       var(--ecosystem, #92bbd8);
     --s-ec-deep:  var(--ecosystem-deep, #6a94b4);
-    --s-body: var(--font-body, "Acid Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif);
+    --s-body: var(--font-body, "FG Futurist", "Futura", "Avenir Next", sans-serif);
     --s-disp: var(--font-display, "FG Futurist", "Futura", "Avenir Next", "Helvetica Neue", sans-serif);
 
     --s-pad: clamp(6px, 3vw, 32px);   /* shared inset: timeline + text align */
@@ -1271,7 +1266,7 @@ footer {
 
 /* ============================================================
    THE LOCKUP — SATURN is always caps, FG Futurist, widely
-   tracked. The vertical name is always lowercase Acid Grotesk
+   tracked. The vertical name is always lowercase body face
    UltraLight. Italic only when it appears inside running copy,
    never in a heading or wordmark.
    ============================================================ */

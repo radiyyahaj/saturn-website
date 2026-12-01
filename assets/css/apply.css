@@ -31,7 +31,33 @@ body.page-apply { background: transparent; overflow-x: hidden; }
   display: flex; align-items: center; justify-content: center;
   padding: calc(72px + 4vh) var(--pad) calc(4vh + 2rem);
 }
-.ap-view { width: 100%; max-width: 680px; animation: ap-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* Every screen rides on a card over the artwork. Same container, two skins:
+   paper on the question pages so typing stays calm, dark glass on the brand
+   screens so the artwork comes through. */
+body.page-apply {
+  --card-bg: rgba(252, 251, 248, 0.97);
+  --card-line: rgba(24, 22, 18, 0.07);
+  --card-sh: 0 2px 8px rgba(10, 8, 18, 0.16), 0 26px 70px rgba(10, 8, 18, 0.30);
+}
+body.page-apply.is-brand {
+  --card-bg: rgba(16, 13, 28, 0.38);
+  --card-line: rgba(255, 255, 255, 0.17);
+  --card-sh: 0 2px 10px rgba(0, 0, 0, 0.20), 0 30px 80px rgba(0, 0, 0, 0.34);
+}
+.ap-view {
+  position: relative;
+  width: 100%; max-width: 680px;
+  padding: clamp(1.7rem, 3.2vw, 3rem) clamp(1.5rem, 3vw, 3rem) clamp(1.8rem, 3.2vw, 3rem);
+  border-radius: clamp(18px, 2.2vw, 28px);
+  background: var(--card-bg);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-sh);
+  animation: ap-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+body.is-brand .ap-view {
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  backdrop-filter: blur(18px) saturate(1.08);
+}
 .ap-view.is-back { animation-name: ap-in-back; }
 @keyframes ap-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes ap-in-back { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
@@ -138,12 +164,22 @@ body.page-apply { background: transparent; overflow-x: hidden; }
 @media (max-width: 640px) {
   .ap-name { font-size: 0.78rem; }
   .ap-name .sat { font-size: 0.7rem; }
-  .ap-main { padding-top: calc(66px + 3vh); align-items: flex-start; }
-  .ap-view { padding-top: 2vh; }
+  /* the card comes in to a thin margin so the artwork reads as a frame
+     rather than eating the room the answers need */
+  .ap-main { padding: calc(60px + 1.6vh) 13px calc(2vh + 1.5rem); align-items: flex-start; }
+  .ap-view { padding: 1.5rem 1.2rem 1.6rem; border-radius: 20px; }
   .ap-opts.is-two { grid-template-columns: 1fr; }
   .ap-opts.is-two .ap-opt { padding: 1.1rem 1rem; }
   .ap-enter { display: none; }
-  .ap-actions { position: sticky; bottom: 0; padding: 1rem 0 max(0.6rem, env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, var(--bg) 30%); }
+  /* Continue follows you down the long question pages, fading into the paper
+     card it sits on. Only there: on a glass brand screen the card is barely
+     opaque, so the same gradient would hide nothing and the button would
+     simply float over the text. Those screens let it sit at the end. */
+  .ap-view.is-questions .ap-actions {
+    position: sticky; bottom: 0; z-index: 2;
+    margin: 0 -1.2rem; padding: 1rem 1.2rem max(0.7rem, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, var(--card-bg) 34%);
+  }
 }
 
 /* no browser focus rings: the purple border is the focus cue */
@@ -204,7 +240,7 @@ body.is-preview .ap-main { padding-bottom: 6rem; }
   .ap-preview { gap: 0.5rem; padding: 0.5rem 0.6rem; }
   .ap-pv-label { display: none; }
   /* keep the sticky Continue clear of the preview bar */
-  body.is-preview .ap-actions { bottom: 4.6rem; }
+  body.is-preview .ap-view.is-questions .ap-actions { bottom: 4.6rem; }
   body.is-preview .ap-main { padding-bottom: 9rem; }
 }
 
@@ -236,20 +272,31 @@ body.is-preview .ap-main { padding-bottom: 6rem; }
    type. The question pages stay calm and legible underneath.
    ============================================================ */
 
-/* full bleed artwork, crossfaded between screens */
+/* Full bleed artwork behind every screen, crossfaded as the sections change.
+   JS hands over both crops; a phone held upright gets the portrait one, so
+   the planet reads instead of a narrow vertical slice of it. */
 .ap-art {
   position: fixed; inset: 0; z-index: -2;
+  background-image: var(--art-l);
   background-size: cover; background-position: center;
-  opacity: 0; transform: scale(1.06);
+  opacity: 0; transform: scale(1.04);
   transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
   pointer-events: none;
 }
 .ap-art.is-on { opacity: 1; transform: none; }
+@media (max-width: 760px) and (orientation: portrait) {
+  .ap-art { background-image: var(--art-p); }
+}
+
+/* the scrim lifts on the brand screens and closes down behind the forms,
+   so the paper card always has something quiet to sit on */
 .ap-art::after {
   content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(14,12,22,0.78) 0%, rgba(14,12,22,0.58) 40%, rgba(14,12,22,0.80) 100%),
-    radial-gradient(120% 80% at 20% 0%, rgba(146,130,216,0.42), transparent 60%);
+  background: linear-gradient(180deg, rgba(14,12,22,0.62) 0%, rgba(14,12,22,0.48) 45%, rgba(14,12,22,0.66) 100%);
+  transition: background 0.6s ease;
+}
+body.is-brand .ap-art::after {
+  background: linear-gradient(180deg, rgba(14,12,22,0.42) 0%, rgba(14,12,22,0.16) 45%, rgba(14,12,22,0.48) 100%);
 }
 @media (prefers-reduced-motion: reduce) { .ap-art { transition: opacity 0.3s ease; transform: none; } }
 
@@ -259,19 +306,21 @@ body.page-apply::after {
   opacity: 0.5; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.26'/%3E%3C/svg%3E");
 }
-body.is-brand.page-apply::after { mix-blend-mode: overlay; opacity: 0.65; }
+body.is-brand.page-apply::after { mix-blend-mode: soft-light; opacity: 0.4; }
 
-/* type flips to white over the artwork */
-body.is-brand .ap-h,
-body.is-brand .ap-bar .ap-name,
-body.is-brand .ap-bar .ap-name .sat { color: #fff; }
+/* the bar now floats on artwork on every screen, so it stays light on dark */
+body.page-apply .ap-bar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.page-apply .ap-bar .ap-name,
+body.page-apply .ap-bar .ap-name .sat { color: #fff; }
+body.page-apply .ap-cohort { color: var(--foundation); }
+body.page-apply .ap-track { background: rgba(255,255,255,0.22); }
+body.page-apply .ap-track span { background: var(--foundation); }
+body.page-apply .ap-logo { background: rgba(255,255,255,0.94); }
+
+/* inside the glass card the type flips to white */
+body.is-brand .ap-h { color: #fff; }
 body.is-brand .ap-body { color: rgba(255,255,255,0.84); }
-body.is-brand .ap-kicker { color: var(--foundation); }
-body.is-brand .ap-cohort { color: var(--foundation); }
-body.is-brand .ap-bar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-body.is-brand .ap-track { background: rgba(255,255,255,0.22); }
-body.is-brand .ap-track span { background: var(--foundation); }
-body.is-brand .ap-logo { background: rgba(255,255,255,0.94); }
+body.is-brand .ap-kicker { color: #cfc5ff; }
 body.is-brand .ap-back { color: rgba(255,255,255,0.68); }
 body.is-brand .ap-back:hover { color: #fff; border-color: rgba(255,255,255,0.7); }
 body.is-brand .ap-link { color: var(--foundation); border-bottom-color: rgba(186,173,245,0.6); }
@@ -310,11 +359,40 @@ body.is-brand .ap-next:hover { background: var(--foundation); border-color: var(
 }
 .ap-view.is-welcome .ap-h { font-size: clamp(1.3rem, 2.6vw, 1.75rem); max-width: 30ch; }
 
-/* the welcome facts sit as glass cards on the artwork */
+/* On a wide screen the welcome card opens into two columns — the lockup and
+   the invitation on the left, what the school actually is on the right —
+   so the card fills the room instead of running down one narrow strip.
+   Below 900px it falls back to the single stack, which is the phone case. */
+@media (min-width: 900px) {
+  .ap-view.is-welcome {
+    max-width: 1020px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2.4rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .ap-view.is-welcome > .ap-kicker,
+  .ap-view.is-welcome > .ap-lockup,
+  .ap-view.is-welcome > .ap-lockup-sub,
+  .ap-view.is-welcome > .ap-h { grid-column: 1; }
+  .ap-view.is-welcome > .ap-body { grid-column: 1; }
+  .ap-view.is-welcome > .ap-facts {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    margin-top: 0.35rem;
+    align-self: start;
+  }
+  /* in a column this narrow the inline label would squeeze the text into
+     two-word lines, so the rows stack the way they do on a phone */
+  .ap-view.is-welcome .ap-facts li { grid-template-columns: 1fr; gap: 0.4rem; }
+  .ap-view.is-welcome > .ap-actions { grid-column: 1; margin-top: 0.6rem; }
+}
+
+/* inside the glass card the facts are rows, not cards — glass on glass
+   reads as mud, so they get a hairline fill and nothing else */
 body.is-brand .ap-facts li {
-  background: rgba(255,255,255,0.09);
-  border-color: rgba(255,255,255,0.18);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
   box-shadow: none;
 }
 body.is-brand .ap-fact-t { color: var(--foundation); }
@@ -339,14 +417,19 @@ body.is-brand .ap-fact-d { color: rgba(255,255,255,0.82); }
 .ap-hero {
   position: relative; isolation: isolate;
   padding: calc(72px + 6vh) var(--pad) clamp(3rem, 7vh, 5rem);
-  background-image: image-set(url("../img/apply/art-1.jpg") 1x, url("../img/apply/art-1@2x.jpg") 2x);
-  background-image: url("../img/apply/art-1.jpg");
-  background-image: -webkit-image-set(url("../img/apply/art-1.jpg") 1x, url("../img/apply/art-1@2x.jpg") 2x);
+  background-image: image-set(url("../img/apply/art-1.jpg?v=2") 1x, url("../img/apply/art-1@2x.jpg?v=2") 2x);
+  background-image: url("../img/apply/art-1.jpg?v=2");
+  background-image: -webkit-image-set(url("../img/apply/art-1.jpg?v=2") 1x, url("../img/apply/art-1@2x.jpg?v=2") 2x);
   background-size: cover; background-position: center;
 }
 body.page-mentor .ap-hero {
-  background-image: url("../img/apply/art-2.jpg");
-  background-image: -webkit-image-set(url("../img/apply/art-2.jpg") 1x, url("../img/apply/art-2@2x.jpg") 2x);
+  background-image: url("../img/apply/art-2.jpg?v=2");
+  background-image: -webkit-image-set(url("../img/apply/art-2.jpg?v=2") 1x, url("../img/apply/art-2@2x.jpg?v=2") 2x);
+}
+/* a phone held upright gets the portrait crop, same as the application */
+@media (max-width: 760px) and (orientation: portrait) {
+  .ap-hero { background-image: url("../img/apply/art-1-p.jpg?v=2"); }
+  body.page-mentor .ap-hero { background-image: url("../img/apply/art-2-p.jpg?v=2"); }
 }
 .ap-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -368,8 +451,12 @@ body.page-mentor .ap-hero {
   font-size: clamp(0.95rem, 2.6vw, 1.5rem); text-transform: lowercase;
   letter-spacing: 0.02em; color: var(--foundation); margin-bottom: 1.4rem;
 }
-/* the forms sit below their hero, so the screen does not need centring */
-body.page-form .ap-main { min-height: 0; align-items: flex-start; padding-top: clamp(2.5rem, 6vh, 4rem); }
+/* the forms sit below their hero, so the screen does not need centring.
+   Their card rests on the page rather than on artwork, so the shadow that
+   lifts it off a photograph would be far too heavy here. */
+body.page-form .ap-main { min-height: 0; align-items: flex-start; padding-top: clamp(2rem, 5vh, 3.4rem); padding-bottom: clamp(3rem, 8vh, 6rem); }
+body.page-form { --card-sh: 0 1px 3px rgba(24, 22, 18, 0.05), 0 14px 40px rgba(24, 22, 18, 0.09); }
+body.page-form .ap-view { background: #fff; }
 body.page-form .ap-bar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.page-form .ap-bar .ap-name, body.page-form .ap-bar .ap-name .sat { color: #fff; }
 body.page-form .ap-cohort { color: var(--foundation); }
