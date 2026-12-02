@@ -29,6 +29,10 @@ var SHARED_SECRET = 'ag3hpqx9U6WoIz3sr4M8ojPpA38xeutd';
 var SHEET_ID = '1msT6wRDCOJxW175WB7OqGcq48PWyF1wMjp8SVOHqa9Y';
 var SHEET_NAME = 'Raw';
 var NOTIFY = 'radiyya@saturn.africa';
+/* Columns that must stay text whatever they look like. A number typed as
+   0676169046 is read by Sheets as the number 676169046 and the leading
+   zero is gone for good, which is most South African mobile numbers. */
+var TEXT_COLUMNS = ['whatsapp'];
 
 function doPost(e) {
   try {
@@ -73,10 +77,11 @@ function appendApplication(body) {
     if (v === undefined || v === null) return '';
     if (v === true) return 'Yes';
     if (v === false) return 'No';
-    /* A South African mobile number arrives as "+27 82 ...". Sheets reads
-       a leading + or = as the start of a formula and the cell lands as
-       #ERROR!, so every applicant's number would be lost. The apostrophe
-       marks the cell as text; Sheets consumes it and shows the number. */
+    /* The apostrophe marks a cell as text; Sheets consumes it and shows
+       the value. Needed twice over for phone numbers: "+27 82 ..." would
+       be read as a formula and land as #ERROR!, and "0676169046" would be
+       read as a number and lose its leading zero. */
+    if (TEXT_COLUMNS.indexOf(key) > -1 && v !== '') return "'" + String(v);
     if (typeof v === 'string' && /^[=+]/.test(v)) return "'" + v;
     return v;
   });
