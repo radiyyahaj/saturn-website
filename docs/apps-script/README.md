@@ -27,6 +27,15 @@ heading to a field in the posted JSON. So:
 The response reports any heading it could not fill, as `unmatched`. Worth
 checking after any change to either side.
 
+## Values Sheets will mangle
+
+Anything listed in `TEXT_COLUMNS` is written as text. Phone numbers need
+this twice over: `+27 82 ...` would be read as a formula and land as
+`#ERROR!`, and `0676169046` would be read as a number and lose its
+leading zero, which is most South African mobile numbers. Both happened
+in testing, the second to a real application. Add any future field that
+can hold a leading zero or a leading `+`.
+
 ## Deploying a change
 
 Edit here, paste into the Apps Script editor, save, then
