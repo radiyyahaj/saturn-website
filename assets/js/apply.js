@@ -19,7 +19,7 @@
   var INTAKE_KEY = "ag3hpqx9U6WoIz3sr4M8ojPpA38xeutd";
   var NOTIFY = "radiyya@saturn.africa";
   var LINKEDIN = "https://www.linkedin.com/company/saturnfoundation";
-  var REF_DATE = new Date(2027, 0, 1); /* the age criteria are measured on this day */
+  var REF_DATE = new Date(2027, 2, 1); /* the age criteria are measured on this day: the day the school starts */
   var PREVIEW = /[?&]preview=1/.test(location.search);
 
   function hasCofounders(a) { return a.team_shape === "With one cofounder" || a.team_shape === "With two or more cofounders"; }
@@ -70,7 +70,7 @@
         "The next four questions tell us whether Saturn Startup School is a fit for you right now.",
         "If it is not, the application will end there, so you do not spend time on the rest."] },
       pages: [{ qs: [
-        { id: "age_ok", kind: "yesno", q: "Are you between 18 and 35 years old?", help: "You must be 18 or older, and 35 or younger, on 1 January 2027.", req: true },
+        { id: "age_ok", kind: "yesno", q: "Are you between 18 and 35 years old?", help: "You must be 18 or older, and 35 or younger, on 1 March 2027, the day the school starts.", req: true },
         { id: "sa_ok", kind: "yesno", q: "Do you live in South Africa, and are you a South African citizen or permanent resident?", help: "The 2027 school is for founders based in South Africa.", req: true },
         { id: "exists_ok", kind: "yesno", q: "Do you already have a product, service or shop up and running?", help: "Something a customer can already buy or use, rather than a plan or a pitch deck.", req: true },
         { id: "traction_ok", kind: "yesno", q: "Do you already have early users, or early revenue?", help: "Either one is enough. If you have neither yet, this cohort is not the right fit.", req: true }
@@ -165,11 +165,11 @@
       pages: [{ qs: [
         { id: "why_this", kind: "textarea", q: "Why did you start this business, and what makes you the right person to build it?", help: "A short answer of about eighty words is enough.", max: 500, req: true },
         { id: "hardest_part", kind: "textarea", q: "What is the hardest part of running your business right now?", max: 400, req: true },
-        { id: "other_programme", kind: "yesno", q: "Will you be on another incubator, accelerator or grant program between January and June 2027?", help: "Running two programs at the same time is difficult, so please tell us now if you plan to.", req: true },
-        { id: "can_protect_time", kind: "choice", q: "The school runs weekly for six months from January 2027, online, then twelve months of mentorship. Can you commit to that time?", req: true,
+        { id: "other_programme", kind: "yesno", q: "Will you be on another incubator, accelerator or grant program between March and August 2027?", help: "Running two programs at the same time is difficult, so please tell us now if you plan to.", req: true },
+        { id: "can_protect_time", kind: "choice", q: "The school runs weekly for six months from 1 March 2027, online, then twelve months of mentorship. Can you commit to that time?", req: true,
           opts: ["Yes", "I need to talk about it"] },
         { id: "has_device", kind: "yesno", q: "Do you have a laptop or smartphone, and data, for a weekly online session?", help: "The school runs online, so we need to know. Answering no will not rule you out.", yes: "Yes", no: "Not yet", req: true },
-        { id: "july_2027", kind: "textarea", q: "What do you want to be true about your business by July 2027?", help: "That is the end of the six months, so please be specific.", max: 400, req: true },
+        { id: "end_of_school", kind: "textarea", q: "What do you want to be true about your business by the end of August 2027?", help: "That is the end of the six months, so please be specific.", max: 400, req: true },
         { id: "grant_use", kind: "textarea", q: "If you were awarded the R100,000 grant, what would you use it for?", help: "A rough outline is enough, not a detailed budget.", max: 280, req: true },
         { id: "grant_understood", kind: "check", req: true,
           label: "I understand that a place in the school does not include a grant.",
@@ -253,7 +253,7 @@
     box.appendChild(el("span", "ap-lockup", "Saturn"));
     box.appendChild(el("span", "ap-lockup-sub", "startup school"));
     box.appendChild(el("h1", "ap-h", "Apply for cohort 001."));
-    box.appendChild(el("p", "ap-body", "Cohort 001 begins in January 2027. You are applying for a place in the school, not for a grant."));
+    box.appendChild(el("p", "ap-body", "Applications close on 15 February 2027 and cohort 001 begins on 1 March 2027. You are applying for a place in the school, not for a grant."));
 
     var facts = el("ul", "ap-facts");
     [["The school", "Six months, online, weekly, in a cohort of eight to fifteen founders."],
@@ -484,7 +484,7 @@
       if (q.kind === "date") {
         var d = new Date(v + "T00:00:00"); if (isNaN(d)) return fail(wrap, err, "Enter your date of birth.");
         var age = REF_DATE.getFullYear() - d.getFullYear() - ((REF_DATE.getMonth() < d.getMonth() || (REF_DATE.getMonth() === d.getMonth() && REF_DATE.getDate() < d.getDate())) ? 1 : 0);
-        if (age < 18 || age > 35) return fail(wrap, err, "On 1 January 2027 you must be 18 to 35.");
+        if (age < 18 || age > 35) return fail(wrap, err, "On 1 March 2027 you must be 18 to 35.");
       }
       return v;
     };
@@ -555,7 +555,7 @@
       cofounders: team.map(function (c, i) { return "Cofounder " + (i + 1) + ": " + [c.name, c.email, c.phone, c.linkedin].filter(Boolean).join(" | "); }).join("\n"),
       who_attends: hasCofounders(a) ? s("who_attends") : "",
       decision_maker: s("decision_maker"), why_this: s("why_this"), hardest_part: s("hardest_part"),
-      other_programme: s("other_programme"), can_protect_time: s("can_protect_time"), has_device: s("has_device"), july_2027: s("july_2027"),
+      other_programme: s("other_programme"), can_protect_time: s("can_protect_time"), has_device: s("has_device"), end_of_school: s("end_of_school"),
       grant_understood: a.grant_understood === true, grant_use: s("grant_use"),
       work_from: s("work_from") || "not answered", disability: s("disability") || "not answered", may_feature: s("may_feature") || "not answered",
       consent_personal_and_updates: a.consent_personal_and_updates === true
